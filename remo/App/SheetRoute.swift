@@ -5,14 +5,15 @@
 //  Created by Muhammad Syukron Jazila on 17/06/26.
 //
 
-import SwiftUI
+import Foundation
 
-struct SheetRoute: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+enum SheetRoute: Identifiable {
+    case addTask
+
+    var id: String {
+        switch self {
+        case .addTask:
+            return "addTask"
+        }
     }
-}
-
-#Preview {
-    SheetRoute()
 }

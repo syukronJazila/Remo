@@ -6,13 +6,52 @@
 //
 
 import SwiftUI
+import Combine
 
-struct NavigationViewModel: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
+/// Representasi rute navigasi halaman utama pada aplikasi remo.
+enum Route: Hashable {
+    case priorities
+    case tasks
+    case settings
 }
 
-#Preview {
-    NavigationViewModel()
+/// Manajer navigasi terpusat untuk mengendalikan alur tumpukan halaman (Stack Navigation).
+final class NavigationViewModel: ObservableObject {
+    @Published var path = NavigationPath()
+    @Published var presentedSheet: SheetRoute?
+
+    func presentAddTask() {
+        presentedSheet = .addTask
+    }
+    
+    func dismissSheet() {
+        presentedSheet = nil
+    }
+    
+    /// Navigasi menuju halaman utama Priorities
+    func navigateToPriorities() {
+        path.append(Route.priorities)
+    }
+    
+    /// Navigasi menuju halaman kalender harian Tasks
+    func navigateToTasks() {
+        path.append(Route.tasks)
+    }
+    
+    /// Navigasi menuju halaman konfigurasi pengingat Settings
+    func navigateToSettings() {
+        path.append(Route.settings)
+    }
+    
+    /// Mundur satu halaman ke belakang
+    func navigateBack() {
+        if !path.isEmpty {
+            path.removeLast()
+        }
+    }
+    
+    /// Mereset semua tumpukan halaman kembali ke halaman root awal
+    func navigateToRoot() {
+        path = NavigationPath()
+    }
 }

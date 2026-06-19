@@ -9,7 +9,20 @@ import SwiftUI
 
 struct SplashView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ZStack {
+            Color(.systemGroupedBackground)
+                .ignoresSafeArea()
+            
+            VStack {
+                Image(.logoRemo)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 290)
+                
+                Text("Never miss what matters")
+                    .font(.system(.title3))
+            }
+        }
     }
 }
 

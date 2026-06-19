@@ -22,11 +22,18 @@ struct remoApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+    
+    @StateObject private var taskStore = TaskStore()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabView()
+                .environmentObject(taskStore)
         }
         .modelContainer(sharedModelContainer)
     }
+}
+
+#Preview {
+    MainTabView()
 }
